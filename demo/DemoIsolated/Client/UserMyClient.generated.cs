@@ -249,10 +249,11 @@ namespace demo.DemoIsolated.Client
         /// <summary>
         /// 201 -> Image was created
         /// </summary>
-        public virtual async Task UploadImageAsync(string userId, Stream stream, CancellationToken cancellationToken = default) {
+        public virtual async Task UploadImageAsync(string userId, Stream? stream, CancellationToken cancellationToken = default) {
             var uriBuilder = new UriBuilder(Invariant($"{BaseUri}users/{userId}/uploadImage"));
             using var httpRequest = new HttpRequestMessage(HttpMethod.Post, uriBuilder.ToString());
-            httpRequest.Content = new StreamContent(stream);
+            if (stream != null)
+                httpRequest.Content = new StreamContent(stream);
             PrepareRequest(httpRequest);
             using var httpResult = await Client.SendAsync(httpRequest, cancellationToken);
             ProcessResponse(httpResult);
@@ -265,10 +266,11 @@ namespace demo.DemoIsolated.Client
         /// <summary>
         /// 201 -> Image was created
         /// </summary>
-        public virtual async Task UploadImageAsync(string userId, HttpContent payload, CancellationToken cancellationToken = default) {
+        public virtual async Task UploadImageAsync(string userId, HttpContent? payload, CancellationToken cancellationToken = default) {
             var uriBuilder = new UriBuilder(Invariant($"{BaseUri}users/{userId}/uploadImage"));
             using var httpRequest = new HttpRequestMessage(HttpMethod.Post, uriBuilder.ToString());
-            httpRequest.Content = payload;
+            if (payload != null)
+                httpRequest.Content = payload;
             PrepareRequest(httpRequest);
             using var httpResult = await Client.SendAsync(httpRequest, cancellationToken);
             ProcessResponse(httpResult);
@@ -283,10 +285,11 @@ namespace demo.DemoIsolated.Client
         /// </summary>
         
         [Obsolete("marked as deprecated in openAPI", false)]
-        public virtual async Task UploadImage2Async(string userId, Stream stream, CancellationToken cancellationToken = default) {
+        public virtual async Task UploadImage2Async(string userId, Stream? stream, CancellationToken cancellationToken = default) {
             var uriBuilder = new UriBuilder(Invariant($"{BaseUri}users/{userId}/uploadImage"));
             using var httpRequest = new HttpRequestMessage(HttpMethod.Put, uriBuilder.ToString());
-            httpRequest.Content = new StreamContent(stream);
+            if (stream != null)
+                httpRequest.Content = new StreamContent(stream);
             PrepareRequest(httpRequest);
             using var httpResult = await Client.SendAsync(httpRequest, cancellationToken);
             ProcessResponse(httpResult);
@@ -301,10 +304,11 @@ namespace demo.DemoIsolated.Client
         /// </summary>
         
         [Obsolete("marked as deprecated in openAPI", false)]
-        public virtual async Task UploadImage2Async(string userId, HttpContent payload, CancellationToken cancellationToken = default) {
+        public virtual async Task UploadImage2Async(string userId, HttpContent? payload, CancellationToken cancellationToken = default) {
             var uriBuilder = new UriBuilder(Invariant($"{BaseUri}users/{userId}/uploadImage"));
             using var httpRequest = new HttpRequestMessage(HttpMethod.Put, uriBuilder.ToString());
-            httpRequest.Content = payload;
+            if (payload != null)
+                httpRequest.Content = payload;
             PrepareRequest(httpRequest);
             using var httpResult = await Client.SendAsync(httpRequest, cancellationToken);
             ProcessResponse(httpResult);
@@ -465,10 +469,11 @@ namespace demo.DemoIsolated.Client
         /// <summary>
         /// 200 -> a list of neum
         /// </summary>
-        public virtual async Task<IsoGroupedOneOf> EchoOneOfAsync(IsoGroupedOneOf payload, CancellationToken cancellationToken = default) {
+        public virtual async Task<IsoGroupedOneOf> EchoOneOfAsync(IsoGroupedOneOf? payload, CancellationToken cancellationToken = default) {
             var uriBuilder = new UriBuilder(Invariant($"{BaseUri}echo/oneOfTest"));
             using var httpRequest = new HttpRequestMessage(HttpMethod.Get, uriBuilder.ToString());
-            httpRequest.Content = new StringContent(JsonSerializer.JsonString(payload), Encoding.UTF8, "application/json");
+            if (payload != null)
+                httpRequest.Content = new StringContent(JsonSerializer.JsonString(payload), Encoding.UTF8, "application/json");
             PrepareRequest(httpRequest);
             using var httpResult = await Client.SendAsync(httpRequest, cancellationToken);
             ProcessResponse(httpResult);
@@ -484,10 +489,11 @@ namespace demo.DemoIsolated.Client
         /// <summary>
         /// 200 -> a list of neum
         /// </summary>
-        public virtual async Task<IReadOnlyList<IsoAnyUser>> EchoOneOfArrayAsync(IEnumerable<IsoAnyUser> payload, CancellationToken cancellationToken = default) {
+        public virtual async Task<IReadOnlyList<IsoAnyUser>> EchoOneOfArrayAsync(IEnumerable<IsoAnyUser>? payload, CancellationToken cancellationToken = default) {
             var uriBuilder = new UriBuilder(Invariant($"{BaseUri}echo/oneOfTestArray"));
             using var httpRequest = new HttpRequestMessage(HttpMethod.Get, uriBuilder.ToString());
-            httpRequest.Content = new StringContent(JsonSerializer.JsonString(payload), Encoding.UTF8, "application/json");
+            if (payload != null)
+                httpRequest.Content = new StringContent(JsonSerializer.JsonString(payload), Encoding.UTF8, "application/json");
             PrepareRequest(httpRequest);
             using var httpResult = await Client.SendAsync(httpRequest, cancellationToken);
             ProcessResponse(httpResult);

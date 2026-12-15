@@ -66,12 +66,12 @@ namespace DemoIsolated
         /// <summary>
         /// 201 -> Image was created
         /// </summary>
-        Task UploadImageAsync(string userId, Stream stream, CancellationToken cancellationToken = default);
+        Task UploadImageAsync(string userId, Stream? stream, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 201 -> Image was created
         /// </summary>
-        Task UploadImage2Async(string userId, Stream stream, CancellationToken cancellationToken = default);
+        Task UploadImage2Async(string userId, Stream? stream, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// get
@@ -110,12 +110,12 @@ namespace DemoIsolated
         /// <summary>
         /// 200 -> a list of neum
         /// </summary>
-        Task<IsoGroupedOneOf> EchoOneOfAsync(IsoGroupedOneOf payload, CancellationToken cancellationToken = default);
+        Task<IsoGroupedOneOf> EchoOneOfAsync(IsoGroupedOneOf? payload, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 200 -> a list of neum
         /// </summary>
-        Task<IEnumerable<IsoAnyUser>> EchoOneOfArrayAsync(IEnumerable<IsoAnyUser> payload, CancellationToken cancellationToken = default);
+        Task<IEnumerable<IsoAnyUser>> EchoOneOfArrayAsync(IEnumerable<IsoAnyUser>? payload, CancellationToken cancellationToken = default);
 
     }
 }

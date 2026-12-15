@@ -534,7 +534,7 @@ namespace DemoIsolated
         {
             try {
                 var instance = _factory.Instance(request);
-                var parsedRequestBody = await _jsonParser.Parse<IsoGroupedOneOf>(request.Body);
+                var parsedRequestBody = request.ContentLength is > 0 || request.Headers.ContainsKey("Transfer-Encoding") ? await _jsonParser.Parse<IsoGroupedOneOf?>(request.Body) : default(IsoGroupedOneOf?);
                 var caffoaResultParameter = new CaffoaResultHandlerParameter(
                     new int[] { 200 },
                     new string[] { "application/json" },
@@ -568,7 +568,7 @@ namespace DemoIsolated
         {
             try {
                 var instance = _factory.Instance(request);
-                var parsedRequestBody = await _jsonParser.Parse<IEnumerable<IsoAnyUser>>(request.Body);
+                var parsedRequestBody = request.ContentLength is > 0 || request.Headers.ContainsKey("Transfer-Encoding") ? await _jsonParser.Parse<IEnumerable<IsoAnyUser>?>(request.Body) : default(IEnumerable<IsoAnyUser>?);
                 var caffoaResultParameter = new CaffoaResultHandlerParameter(
                     new int[] { 200 },
                     new string[] { "application/json" },

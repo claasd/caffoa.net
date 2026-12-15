@@ -230,7 +230,7 @@ services:
       useIsolatedWorkerModel: true
       useCaching: true
       perFunctionAccessCheck: false
-      optionalPayloads: false
+      optionalPayloads: true
       imports:
         - DemoIsolated.Model.Base
       durableClient:
