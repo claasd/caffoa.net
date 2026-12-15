@@ -1,5 +1,8 @@
 # caffoa changelog
 
+## 5.5.0
+* new option `optionalPayloads`: request bodies that are not required in the openapi definition are generated as nullable parameters. Clients only send a body if it is set, functions pass `null` for empty bodies and controllers allow empty bodies. oneOf bodies are not affected.
+
 ## 5.4.1
 * fix a problem when nullable enums where delegates breaking existing code
 * enums that are not required are now nullable if nullableIsDefault is enabled AND nullableIsDefaultForEnums is enabled

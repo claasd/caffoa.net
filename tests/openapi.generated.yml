@@ -118,6 +118,7 @@ paths:
         description: a full user
         content:
           application/json: { }
+        required: true
       responses:
         '200':
           description: User was updated

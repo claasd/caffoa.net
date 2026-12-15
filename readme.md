@@ -261,6 +261,7 @@ config:
   deepCopyDefaultValue: true # if set to false, the generated deepClose parameter default value for the copy constructors and To{ObjectName} methods is set to false
   useCaching: false # allows you to use a ICaffoaCachingHandler instead of a ICaffoaResult handler. The new handler supports async operations on result handling, as well as returning cached results based on the query parameters.
   perFunctionAccessCheck: false # if set to true, for each operation an additional {Name}CheckAccess method in the interface is generated. This method can be implemented be used to perform pre-execution checks and can additionally change the data of the payload. The method is executed before caching is performed.
+  optionalPayloads: false # if set to true, request bodies that are not marked as `required: true` in the openapi definition are generated as optional: the body parameter in interfaces, controllers and clients becomes nullable, functions pass null for an empty body, controllers allow empty bodies and clients only send a body if it is not null. oneOf (selection) bodies are not affected.
 services:
   - apiPath: userservice.openapi.yml
     config: null # optional, can be any config option. That option is then overriden for this api only

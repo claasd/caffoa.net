@@ -122,7 +122,9 @@ public class FunctionsGenerator
         {
             if (endpoint.HasRequestBody && endpoint.RequestBodyType is SimpleBodyModel simple)
             {
-                parameters["PARSED_BODY"] = $"var parsedRequestBody = await _jsonParser.Parse<{simple.TypeName}>(request.Body);\n                ";
+                parameters["PARSED_BODY"] = endpoint.HasOptionalRequestBody(_config)
+                    ? $"var parsedRequestBody = request.ContentLength is > 0 || request.Headers.ContainsKey(\"Transfer-Encoding\") ? await _jsonParser.Parse<{simple.TypeName}?>(request.Body) : default({simple.TypeName}?);\n                "
+                    : $"var parsedRequestBody = await _jsonParser.Parse<{simple.TypeName}>(request.Body);\n                ";
                 hasParsedBody = true;
             }
             call = FormatCall(endpoint, variable, ParseParameters(endpoint, hasParsedBody), !noAwait);

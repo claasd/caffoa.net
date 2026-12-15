@@ -428,6 +428,7 @@ paths:
       description: Use UserPut instead
       requestBody:
         description: a full user
+        required: true
         content:
           application/json:
             schema:

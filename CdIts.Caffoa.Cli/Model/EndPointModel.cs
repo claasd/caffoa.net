@@ -1,3 +1,5 @@
+using CdIts.Caffoa.Cli.Config;
+
 namespace CdIts.Caffoa.Cli.Model;
 
 public class EndPointModel
@@ -19,6 +21,15 @@ public class EndPointModel
     public bool DeprecatedAsError { get; set; }
     public string? Description { get; set; }
     public string? Alias { get; set; }
+    public bool RequestBodyIsRequired { get; set; }
+
+    /// <summary>
+    /// true, if the request body is not required and optional payloads are enabled.
+    /// Selection (oneOf) bodies are never optional, as the matching overload cannot be determined without a body.
+    /// </summary>
+    public bool HasOptionalRequestBody(CaffoaConfig config) =>
+        config.OptionalPayloads is true && HasRequestBody && !RequestBodyIsRequired &&
+        RequestBodyType is not SelectionBodyModel;
 
     public EndPointModel(string operation, string name, string route, string[] tags)
     {

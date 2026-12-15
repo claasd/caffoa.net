@@ -57,6 +57,7 @@ public class PathParser
             if (operationItem.RequestBody != null)
             {
                 result.HasRequestBody = true;
+                result.RequestBodyIsRequired = operationItem.RequestBody.Required;
                 result.RequestBodyType = ParseRequestBody(operationItem.RequestBody);
                 if (_config.RequestBodyType != null)
                 {

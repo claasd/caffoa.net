@@ -25,12 +25,12 @@ namespace DemoIsolated
             return result.Skip(offset).Take(limit);
         }
 
-        public Task UploadImageAsync(string userId, Stream stream, CancellationToken cancellationToken = default)
+        public Task UploadImageAsync(string userId, Stream? stream, CancellationToken cancellationToken = default)
         {
             return Task.CompletedTask;
         }
 
-        public Task UploadImage2Async(string userId, Stream stream, CancellationToken cancellationToken = default)
+        public Task UploadImage2Async(string userId, Stream? stream, CancellationToken cancellationToken = default)
         {
             throw new NotImplementedException();
         }
@@ -80,14 +80,14 @@ namespace DemoIsolated
             return Task.FromResult<IEnumerable<IsoMyEnumType>>(new List<IsoMyEnumType>() { IsoMyEnumType.Enum1 });
         }
 
-        public Task<IsoGroupedOneOf> EchoOneOfAsync(IsoGroupedOneOf payload, CancellationToken cancellationToken = default)
+        public Task<IsoGroupedOneOf> EchoOneOfAsync(IsoGroupedOneOf? payload, CancellationToken cancellationToken = default)
         {
-            return Task.FromResult(payload);
+            return Task.FromResult(payload ?? throw new ArgumentNullException(nameof(payload)));
         }
 
-        public Task<IEnumerable<IsoAnyUser>> EchoOneOfArrayAsync(IEnumerable<IsoAnyUser> payload, CancellationToken cancellationToken = default)
+        public Task<IEnumerable<IsoAnyUser>> EchoOneOfArrayAsync(IEnumerable<IsoAnyUser>? payload, CancellationToken cancellationToken = default)
         {
-            return Task.FromResult(payload);
+            return Task.FromResult(payload ?? Enumerable.Empty<IsoAnyUser>());
         }
 
         public async Task<IEnumerable<IsoAnyCompleteUser>> UserPostAsync(IsoUser payload,

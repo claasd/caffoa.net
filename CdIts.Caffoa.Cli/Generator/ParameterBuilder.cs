@@ -103,10 +103,15 @@ public class ParameterBuilder
         return this;
     }
 
-    public ParameterBuilder AddBody(string type, string name)
+    public ParameterBuilder AddBody(string type, string name, bool optional = false)
     {
+        if (optional && !type.EndsWith('?'))
+            type += "?";
         var result = new Parameter(type, name) { IsBody = true };
-        if (_addAspNetAttributes) result.Attributes.Add("[FromBody]"); 
+        if (_addAspNetAttributes)
+            result.Attributes.Add(optional
+                ? "[FromBody(EmptyBodyBehavior = Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)]"
+                : "[FromBody]");
         _bodies.Add(result);
         return this;
     }

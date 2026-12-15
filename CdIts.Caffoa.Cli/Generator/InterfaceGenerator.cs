@@ -117,6 +117,7 @@ public class InterfaceGenerator
             builder.AddCancellationToken();
         if (endpoint.HasRequestBody)
         {
+            var optionalBody = endpoint.HasOptionalRequestBody(config);
             switch (endpoint.RequestBodyType)
             {
                 case SelectionBodyModel selection:
@@ -129,12 +130,12 @@ public class InterfaceGenerator
                     break;
                 }
                 case SimpleBodyModel simple:
-                    builder.AddBody(simple.TypeName, "payload");
+                    builder.AddBody(simple.TypeName, "payload", optionalBody);
                     break;
                 default:
-                    builder.AddBody("Stream", "stream");
+                    builder.AddBody("Stream", "stream", optionalBody);
                     if(addHttpContent)
-                        builder.AddBody("HttpContent", "payload");
+                        builder.AddBody("HttpContent", "payload", optionalBody);
                     break;
             }
         }

@@ -87,7 +87,10 @@ public class ClientGenerator
                 format["DOC"] = string.Join("\n        /// ", endpoint.DocumentationLines);
                 format["METHOD"] = endpoint.Operation.ToLower().FirstCharUpper();
                 format["ROUTE"] = FormatRoute(endpoint.Route, endpoint.Parameters);
-                format["PAYLOAD"] = RequestBody(endpoint, parameter.BodyParameter);
+                var payload = RequestBody(endpoint, parameter.BodyParameter);
+                if (!string.IsNullOrEmpty(payload) && parameter.BodyParameter != null && endpoint.HasOptionalRequestBody(_config))
+                    payload = $"\n            if ({parameter.BodyParameter.Name} != null){payload.Replace("\n", "\n    ")}";
+                format["PAYLOAD"] = payload;
                 format["RESULTCODE"] = Result(endpoint);
                 format["QUERYPARAMS"] = FormatQueryParams(endpoint.Parameters);
                 format["ERRORHANDLING"] = errorHandling;
@@ -240,9 +243,10 @@ public class ClientGenerator
     {
         if (!endpoint.HasRequestBody)
             return "";
-        if (endpoint.RequestBodyType is NullBodyModel && parameterType?.Type == "HttpContent")
+        var parameterTypeName = parameterType?.Type.TrimEnd('?');
+        if (endpoint.RequestBodyType is NullBodyModel && parameterTypeName == "HttpContent")
             return "\n            httpRequest.Content = payload;";
-        if (endpoint.RequestBodyType is NullBodyModel && parameterType?.Type == "Stream")
+        if (endpoint.RequestBodyType is NullBodyModel && parameterTypeName == "Stream")
             return "\n            httpRequest.Content = new StreamContent(stream);";
         var contentType = endpoint.RequestBodyType.ContentType ?? "application/json";
         return

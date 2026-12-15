@@ -58,6 +58,7 @@ public class Main
             {
                 var localConfig = service.Config?.MergedWith(_settings.Config) ?? _settings.Config;
                 var builder = new ApiBuilder(service, localConfig, _logger);
+                _logger.LogInformation($"Parsing '{service.ApiPath}'");
                 await builder.Parse();
                 builders.Add(builder);
             }
